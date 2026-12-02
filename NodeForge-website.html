@@ -1,0 +1,591 @@
+<title>NodeForge Home Page</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: one centered 1996-style home page, nav buttons on the left, content on the right, stacked on phones.
+   Single committed look (navy starfield, gray bevels, Times body), so no dark/light variants. */
+:root {
+  --sky: #000040;
+  --paper: #ffffff;
+  --gray: #c0c0c0;
+  --shade: #808080;
+  --ink: #000000;
+  --navy: #000080;
+  --link: #0000ee;
+  --visited: #551a8b;
+  --hot: #ff0000;
+  --lime: #00ff00;
+  --gold: #ffcc00;
+  --serif: "Times New Roman", Times, serif;
+  --sans: Arial, Helvetica, sans-serif;
+  --mono: "Courier New", Courier, monospace;
+  --wordart: Impact, "Arial Black", "Haettenschweiler", sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background-color: var(--sky);
+  background-image:
+    radial-gradient(#ffffff 1px, transparent 1.6px),
+    radial-gradient(#99ccff 1px, transparent 1.6px),
+    radial-gradient(#ffffff 0.8px, transparent 1.3px);
+  background-size: 61px 61px, 97px 97px, 43px 43px;
+  background-position: 0 0, 23px 37px, 11px 19px;
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 17px;
+  line-height: 1.4;
+  padding-block: 16px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+a { color: var(--link); }
+a:visited { color: var(--visited); }
+a:focus-visible, button:focus-visible { outline: 2px dotted var(--ink); outline-offset: 2px; }
+
+.page {
+  max-width: 860px;
+  margin: 0 auto;
+  background: var(--paper);
+  border: 4px ridge var(--gray);
+  box-shadow: 6px 6px 0 #000020;
+}
+
+/* banner */
+.banner {
+  background: var(--navy);
+  background-image: repeating-linear-gradient(135deg, #000080 0 12px, #0a0aa0 12px 24px);
+  text-align: center;
+  padding: 18px 12px 10px;
+  border-bottom: 4px ridge var(--gray);
+}
+.wordart {
+  display: inline-block;
+  margin: 0;
+  font-family: var(--wordart);
+  font-weight: 400;
+  font-size: clamp(2.6rem, 12vw, 4.8rem);
+  line-height: 1;
+  letter-spacing: 1px;
+  color: var(--gold);
+  background: linear-gradient(180deg, #ffff66 0%, #ffcc00 45%, #ff6600 55%, #cc0000 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(3px 3px 0 #000030) drop-shadow(-1px -1px 0 #ffffff);
+  transform: rotate(-2deg);
+  padding: 4px 8px;
+}
+.tagline {
+  margin: 6px 0 0;
+  color: #ffffff;
+  font-family: var(--sans);
+  font-weight: bold;
+  font-size: 1rem;
+}
+.tagline .blink { color: var(--lime); }
+
+.ticker {
+  background: #000000;
+  color: var(--lime);
+  font-family: var(--mono);
+  font-size: 15px;
+  border-bottom: 2px solid var(--shade);
+  overflow: hidden;
+  white-space: nowrap;
+  padding: 4px 0;
+}
+.ticker span {
+  display: inline-block;
+  padding-left: 100%;
+  animation: scroll 26s linear infinite;
+}
+@keyframes scroll { to { transform: translateX(-100%); } }
+
+.blink { animation: blink 1.1s steps(1) infinite; }
+@keyframes blink { 50% { visibility: hidden; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .ticker { white-space: normal; }
+  .ticker span { animation: none; padding-left: 8px; }
+  .blink { animation: none; }
+}
+
+/* two columns */
+.cols { display: grid; grid-template-columns: 190px minmax(0, 1fr); }
+@media (max-width: 680px) { .cols { grid-template-columns: minmax(0, 1fr); } }
+
+.side {
+  background: var(--gray);
+  border-right: 3px groove var(--shade);
+  padding: 10px;
+  font-family: var(--sans);
+}
+@media (max-width: 680px) { .side { border-right: 0; border-bottom: 3px groove var(--shade); } }
+.side h2 {
+  margin: 0 0 6px;
+  font-size: 13px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  background: var(--navy);
+  color: #fff;
+  padding: 3px 6px;
+}
+.navlist { display: grid; gap: 6px; margin-bottom: 14px; }
+@media (max-width: 680px) { .navlist { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+a.btn {
+  display: block;
+  text-align: center;
+  text-decoration: none;
+  font-family: var(--sans);
+  font-weight: bold;
+  font-size: 14px;
+  color: var(--ink);
+  background: var(--gray);
+  padding: 7px 8px;
+  border: 2px solid;
+  border-color: #ffffff #404040 #404040 #ffffff;
+  box-shadow: inset -1px -1px 0 var(--shade), inset 1px 1px 0 #dfdfdf;
+  cursor: pointer;
+}
+a.btn:visited { color: var(--ink); }
+a.btn:active {
+  border-color: #404040 #ffffff #ffffff #404040;
+  box-shadow: inset 1px 1px 0 var(--shade);
+  padding: 8px 7px 6px 9px;
+}
+a.btn.big { font-size: 20px; padding: 12px 16px; }
+a.btn.big:active { padding: 13px 15px 11px 17px; }
+a.btn.hot { background: #ffff99; }
+
+.badge {
+  background: #000;
+  color: var(--lime);
+  border: 2px inset var(--shade);
+  font-family: var(--mono);
+  font-size: 12px;
+  text-align: center;
+  padding: 6px 4px;
+  margin-bottom: 10px;
+}
+.badge b { color: var(--gold); }
+
+.counter { text-align: center; font-size: 12px; margin-bottom: 8px; }
+.digits { display: inline-flex; gap: 2px; margin-top: 4px; }
+.digits i {
+  font-style: normal;
+  font-family: var(--mono);
+  font-weight: bold;
+  font-size: 18px;
+  background: #000;
+  color: var(--lime);
+  border: 2px inset var(--shade);
+  padding: 0 4px;
+}
+
+/* main */
+.main { padding: 14px 18px 18px; min-width: 0; }
+.main h2 {
+  margin: 22px 0 8px;
+  font-family: var(--sans);
+  font-size: 1.35rem;
+  color: var(--navy);
+  border-bottom: 2px solid var(--navy);
+  text-wrap: balance;
+}
+.main h2:first-child { margin-top: 0; }
+.main p { margin: 0 0 10px; }
+.rainbow {
+  height: 5px;
+  border: 0;
+  margin: 18px 0;
+  background: linear-gradient(90deg, #f00, #f90, #ff0, #0c0, #09f, #60f, #f0f);
+}
+.construction {
+  background: repeating-linear-gradient(45deg, #ffcc00 0 14px, #000 14px 28px);
+  padding: 4px;
+  margin-bottom: 14px;
+}
+.construction div {
+  background: #ffff99;
+  text-align: center;
+  font-family: var(--sans);
+  font-weight: bold;
+  padding: 6px 8px;
+  font-size: 15px;
+}
+.new {
+  display: inline-block;
+  background: var(--hot);
+  color: #fff;
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: bold;
+  padding: 0 4px;
+  margin-right: 4px;
+  vertical-align: middle;
+}
+.center { text-align: center; }
+.cta { margin: 14px 0; }
+.small { font-size: 14px; }
+
+ul.sq { margin: 0 0 10px; padding-left: 22px; list-style: square; }
+ul.sq li { margin-bottom: 5px; }
+ol.steps { margin: 0 0 10px; padding-left: 24px; }
+ol.steps li { margin-bottom: 6px; }
+
+.shot {
+  border: 3px ridge var(--gray);
+  background: #000;
+  padding: 0;
+  margin: 8px 0 4px;
+}
+.shot svg { display: block; width: 100%; height: auto; }
+
+.tablewrap { overflow-x: auto; }
+table.spec {
+  border-collapse: collapse;
+  width: 100%;
+  font-family: var(--sans);
+  font-size: 15px;
+}
+table.spec th, table.spec td { border: 2px inset var(--shade); padding: 5px 8px; text-align: left; vertical-align: top; }
+table.spec th { background: var(--gray); width: 34%; }
+
+.grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 18px; }
+@media (max-width: 520px) { .grid2 { grid-template-columns: minmax(0, 1fr); } }
+
+.ring {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  padding: 10px;
+  border: 2px dashed var(--navy);
+  font-family: var(--sans);
+  font-weight: bold;
+  font-size: 14px;
+  text-align: center;
+}
+.ring a.btn { display: inline-block; font-size: 13px; }
+
+footer {
+  background: var(--gray);
+  border-top: 3px groove var(--shade);
+  text-align: center;
+  padding: 12px;
+  font-family: var(--sans);
+  font-size: 13px;
+}
+footer p { margin: 0 0 6px; }
+.netscape {
+  display: inline-block;
+  background: #000;
+  color: #fff;
+  border: 2px outset var(--shade);
+  font-size: 11px;
+  padding: 3px 8px;
+  margin: 4px 0;
+}
+
+/* Win98-style message box */
+.veil {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 64, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 20;
+}
+.veil[hidden] { display: none; }
+.msgbox {
+  width: min(380px, 100%);
+  background: var(--gray);
+  border: 2px solid;
+  border-color: #dfdfdf #000 #000 #dfdfdf;
+  box-shadow: inset 1px 1px 0 #fff, inset -1px -1px 0 var(--shade), 4px 4px 0 rgba(0,0,0,.5);
+  padding: 3px;
+  font-family: var(--sans);
+}
+.msgbox .tb {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: linear-gradient(90deg, #000080, #1084d0);
+  color: #fff;
+  font-weight: bold;
+  font-size: 14px;
+  padding: 3px 4px 3px 6px;
+}
+.msgbox .tb button {
+  width: 18px; height: 16px; padding: 0; line-height: 1; font-size: 12px; font-weight: bold;
+  background: var(--gray); border: 2px solid; border-color: #fff #404040 #404040 #fff; cursor: pointer;
+}
+.msgbox .body { display: flex; gap: 14px; align-items: center; padding: 18px 14px 12px; font-size: 15px; }
+.msgbox .ico {
+  flex: none; width: 34px; height: 34px; border-radius: 50%;
+  background: #0000ff; color: #fff; font: bold 22px/34px var(--serif); text-align: center; font-style: italic;
+}
+.msgbox .foot { text-align: center; padding: 4px 0 12px; }
+.msgbox .ok {
+  min-width: 84px; padding: 5px 12px; font: bold 14px var(--sans); cursor: pointer;
+  background: var(--gray); border: 2px solid; border-color: #fff #404040 #404040 #fff;
+  box-shadow: inset -1px -1px 0 var(--shade);
+}
+.msgbox .ok:active { border-color: #404040 #fff #fff #404040; }
+</style>
+
+<div class="page">
+
+  <header class="banner">
+    <h1 class="wordart">NodeForge</h1>
+    <p class="tagline"><span class="blink">*</span> Build real Windows programs. No code needed! <span class="blink">*</span></p>
+  </header>
+
+  <div class="ticker" aria-label="Announcements"><span>Welcome to the official NodeForge home page!!! &nbsp;*&nbsp; Drag. Connect. Export an EXE. &nbsp;*&nbsp; 259 nodes and 19 elements ready to use &nbsp;*&nbsp; Now with Windows 98 and Windows XP looks &nbsp;*&nbsp; Sign our guestbook!!!</span></div>
+
+  <div class="cols">
+
+    <nav class="side" aria-label="Site menu">
+      <h2>Menu</h2>
+      <div class="navlist">
+        <a class="btn gh" href="#">Home</a>
+        <a class="btn gh hot" href="#">Download</a>
+        <a class="btn gh" href="#">Features</a>
+        <a class="btn gh" href="#">Screenshots</a>
+        <a class="btn gh" href="#">Source Code</a>
+        <a class="btn gh" href="#">Docs</a>
+        <a class="btn gh" href="#">Guestbook</a>
+        <a class="btn gh" href="#">Report a Bug</a>
+      </div>
+
+      <div class="badge"><b>VERSION 1.0</b><br>BETA<br>Windows 10 / 11</div>
+
+      <div class="counter">
+        Visits from this browser:<br>
+        <span class="digits" id="digits" aria-live="off"><i>0</i><i>0</i><i>0</i><i>0</i><i>0</i><i>1</i></span>
+      </div>
+    </nav>
+
+    <main class="main">
+
+      <div class="construction"><div>:: Site under construction :: Please excuse our mess ::</div></div>
+
+      <h2>Welcome to NodeForge!</h2>
+      <p>
+        <span class="new">NEW!</span>
+        <b>NodeForge</b> is a visual builder for Windows programs. You draw your window with
+        buttons, text boxes and pictures, then connect little boxes called <i>nodes</i> to tell it
+        what to do. When you are happy, press one button and you get a real <b>.exe</b> file
+        that you can give to your friends.
+      </p>
+      <p>You do not have to type a single line of code.</p>
+
+      <div class="center cta">
+        <a class="btn big gh hot" href="#">&gt;&gt; Download NodeForge &lt;&lt;</a>
+      </div>
+
+      <hr class="rainbow">
+
+      <h2>How it works</h2>
+      <ol class="steps">
+        <li><b>Window tab.</b> Drag elements onto your window and move them around.</li>
+        <li><b>Code tab.</b> Connect nodes with wires. For example, <i>On Button Click</i> into <i>Set Text</i>.</li>
+        <li><b>Press F5.</b> Try your program right inside NodeForge. Stop and restart whenever you like.</li>
+        <li><b>Build.</b> Pick a name and an icon, and NodeForge writes your very own EXE.</li>
+      </ol>
+
+      <div class="shot">
+        <svg viewBox="0 0 560 300" role="img" aria-labelledby="shotT shotD">
+          <title id="shotT">NodeForge Code tab</title>
+          <desc id="shotD">A number guessing game made of connected nodes: On Button Click leads to Branch If, which leads to two Set Text nodes, Right and Wrong.</desc>
+          <defs>
+            <pattern id="grid" width="16" height="16" patternUnits="userSpaceOnUse">
+              <path d="M16 0H0V16" fill="none" stroke="#2c6070" stroke-width="0.6"/>
+            </pattern>
+          </defs>
+          <rect width="560" height="300" fill="#c0c0c0"/>
+          <rect x="0" y="0" width="560" height="20" fill="#000080"/>
+          <rect x="0" y="0" width="560" height="20" fill="#1084d0" opacity="0.35"/>
+          <text x="8" y="14" fill="#ffffff" font-family="Arial, sans-serif" font-size="12" font-weight="bold">NodeForge - GuessTheNumber.vproj</text>
+          <rect x="520" y="3" width="14" height="14" fill="#c0c0c0" stroke="#404040"/>
+          <rect x="538" y="3" width="14" height="14" fill="#c0c0c0" stroke="#404040"/>
+          <text x="543" y="14" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#000">x</text>
+          <text x="8" y="35" font-family="Arial, sans-serif" font-size="12" fill="#000">File   Edit   View   Project   Build   Help</text>
+          <rect x="8" y="42" width="60" height="18" fill="#c0c0c0" stroke="#fff"/>
+          <text x="26" y="55" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#000">Code</text>
+          <rect x="68" y="44" width="60" height="16" fill="#b0b0b0" stroke="#808080"/>
+          <text x="82" y="56" font-family="Arial, sans-serif" font-size="12" fill="#000">Window</text>
+          <rect x="6" y="62" width="548" height="212" fill="#1f4a5a"/>
+          <rect x="6" y="62" width="548" height="212" fill="url(#grid)"/>
+
+          <path d="M142 106 C 170 106, 170 124, 198 124" fill="none" stroke="#fff" stroke-width="2"/>
+          <path d="M308 124 C 335 124, 335 100, 362 100" fill="none" stroke="#fff" stroke-width="2"/>
+          <path d="M308 140 C 335 140, 335 190, 362 190" fill="none" stroke="#fff" stroke-width="2"/>
+
+          <g font-family="Arial, sans-serif" font-size="11">
+            <rect x="22" y="84" width="120" height="48" fill="#c0c0c0" stroke="#000"/>
+            <rect x="22" y="84" width="120" height="16" fill="#3b7d3b"/>
+            <text x="28" y="96" fill="#fff" font-weight="bold">On Button Click</text>
+            <text x="28" y="116" fill="#000">Element</text>
+            <rect x="28" y="119" width="70" height="10" fill="#fff" stroke="#000"/>
+            <polygon points="138,103 146,106 138,109" fill="#fff" stroke="#000"/>
+
+            <rect x="198" y="104" width="110" height="52" fill="#c0c0c0" stroke="#000"/>
+            <rect x="198" y="104" width="110" height="16" fill="#b5530a"/>
+            <text x="204" y="116" fill="#fff" font-weight="bold">Branch / If</text>
+            <text x="276" y="132" fill="#000">True</text>
+            <text x="274" y="148" fill="#000">False</text>
+            <text x="204" y="148" fill="#000">Condition</text>
+
+            <rect x="362" y="82" width="120" height="48" fill="#c0c0c0" stroke="#000"/>
+            <rect x="362" y="82" width="120" height="16" fill="#8e3a8e"/>
+            <text x="368" y="94" fill="#fff" font-weight="bold">Set Text</text>
+            <text x="368" y="112" fill="#000">Text3</text>
+            <rect x="368" y="116" width="70" height="10" fill="#fff" stroke="#000"/>
+            <text x="371" y="125" font-size="9" fill="#000">Right!</text>
+
+            <rect x="362" y="172" width="120" height="48" fill="#c0c0c0" stroke="#000"/>
+            <rect x="362" y="172" width="120" height="16" fill="#8e3a8e"/>
+            <text x="368" y="184" fill="#fff" font-weight="bold">Set Text</text>
+            <text x="368" y="202" fill="#000">Text3</text>
+            <rect x="368" y="206" width="70" height="10" fill="#fff" stroke="#000"/>
+            <text x="371" y="215" font-size="9" fill="#000">Wrong!</text>
+          </g>
+          <rect x="0" y="280" width="560" height="20" fill="#c0c0c0" stroke="#808080"/>
+          <text x="8" y="293" font-family="Arial, sans-serif" font-size="11" fill="#000">Ready. Press F5 to run.</text>
+        </svg>
+      </div>
+      <p class="small center"><i>The Code tab: a number guessing game in four nodes.</i></p>
+
+      <hr class="rainbow">
+
+      <h2>Cool features</h2>
+      <ul class="sq">
+        <li><b>19 elements</b> for your window: text, buttons, input boxes, images, checkboxes, sliders, lists, tables, tabs, a web browser and more.</li>
+        <li><b>259 nodes</b> in 18 groups: window, text, logic, variables, math, files, keyboard, mouse, clipboard, timers and more.</li>
+        <li><b>Three looks:</b> Windows 98 Classic, Windows XP and Classic Developer.</li>
+        <li><b>Real EXE files</b> with your own name, icon and version number.</li>
+        <li><b>Safe work:</b> autosave, backups and recovery if something goes wrong.</li>
+        <li><b>Project Manager</b> to keep all your <code>.vproj</code> projects in one place.</li>
+      </ul>
+
+      <h2>What can I make?</h2>
+      <div class="grid2">
+        <ul class="sq">
+          <li>A clicker game</li>
+          <li>Guess the number</li>
+          <li>A calculator</li>
+        </ul>
+        <ul class="sq">
+          <li>A notepad</li>
+          <li>A to-do list</li>
+          <li>A quiz with scores</li>
+        </ul>
+      </div>
+      <p class="small">NodeForge is made for small programs and simple games. It has no 3D graphics, no physics and no drawing canvas.</p>
+
+      <hr class="rainbow">
+
+      <h2>System requirements</h2>
+      <div class="tablewrap">
+        <table class="spec">
+          <tr><th>Windows</th><td>Windows 10 or 11, 64-bit</td></tr>
+          <tr><th>Browser</th><td>Microsoft Edge must be installed. Your finished programs need it too.</td></tr>
+          <tr><th>Install</th><td>None. NodeForge is one EXE file of about 15 MB.</td></tr>
+          <tr><th>Code</th><td>None. That is the whole idea.</td></tr>
+        </table>
+      </div>
+
+      <h2>Frequently asked questions</h2>
+      <p><b>Why does Windows warn me about the EXE?</b><br>
+        The program is not code-signed yet, so SmartScreen may say it does not know the publisher. Only run files you got from the official page.</p>
+      <p><b>Is it finished?</b><br>
+        Not yet. This is a <b>beta</b> and it has not been fully tested. If something breaks, tell us on our GitHub page.</p>
+
+      <div class="center cta">
+        <a class="btn big gh" href="#">Get the Download &amp; Source</a>
+      </div>
+
+      <hr class="rainbow">
+
+      <div class="ring">
+        <span>NodeForge Web Ring</span>
+        <a class="btn gh" href="#">&lt;&lt; Previous</a>
+        <a class="btn gh" href="#">Random</a>
+        <a class="btn gh" href="#">Next &gt;&gt;</a>
+        <a class="btn gh" href="#">Join the ring</a>
+      </div>
+    </main>
+  </div>
+
+  <footer>
+    <p><span class="netscape">Best viewed with Netscape Navigator 4.0 at 800x600</span></p>
+    <p>Questions? Write to the <a class="gh" href="#">Webmaster</a> &nbsp;|&nbsp; <a class="gh" href="#">Sign the Guestbook</a></p>
+    <p>NodeForge is a work in progress. Windows and Microsoft Edge belong to Microsoft.</p>
+    <p>Last updated: December 2, 2026</p>
+  </footer>
+</div>
+
+<div class="veil" id="veil" role="dialog" aria-modal="true" aria-labelledby="dlgTitle" hidden>
+  <div class="msgbox">
+    <div class="tb"><span id="dlgTitle">NodeForge</span><button type="button" id="dlgX" aria-label="Close">x</button></div>
+    <div class="body"><div class="ico" aria-hidden="true">i</div><div>The GitHub page is not set up yet. Check back soon!</div></div>
+    <div class="foot"><button type="button" class="ok" id="dlgOk">OK</button></div>
+  </div>
+</div>
+
+<script>
+// ===== Put the NodeForge GitHub page address between the quotes below. =====
+// Every button and link marked "gh" on this page goes there. Empty for now.
+var GITHUB_URL = "https://github.com/OgnjenDev/NodeForge";
+// ============================================================================
+
+(function () {
+  var veil = document.getElementById("veil");
+  var ok = document.getElementById("dlgOk");
+  var x = document.getElementById("dlgX");
+  var opener = null;
+
+  function openBox(from) { opener = from; veil.hidden = false; ok.focus(); }
+  function closeBox() { veil.hidden = true; if (opener && opener.focus) opener.focus(); }
+
+  var links = document.querySelectorAll("a.gh");
+  for (var i = 0; i < links.length; i++) {
+    (function (a) {
+      if (GITHUB_URL) {
+        a.href = GITHUB_URL;
+        a.target = "_blank";
+        a.rel = "noopener";
+      } else {
+        a.addEventListener("click", function (e) { e.preventDefault(); openBox(a); });
+      }
+    })(links[i]);
+  }
+
+  ok.addEventListener("click", closeBox);
+  x.addEventListener("click", closeBox);
+  veil.addEventListener("click", function (e) { if (e.target === veil) closeBox(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !veil.hidden) closeBox(); });
+
+  // Hit counter: counts visits from this browser only.
+  var n = 1;
+  try {
+    n = (parseInt(localStorage.getItem("nodeforge-visits"), 10) || 0) + 1;
+    localStorage.setItem("nodeforge-visits", String(n));
+  } catch (err) { n = 1; }
+  var s = String(n);
+  while (s.length < 6) s = "0" + s;
+  var d = document.getElementById("digits");
+  d.innerHTML = "";
+  for (var k = 0; k < s.length; k++) {
+    var el = document.createElement("i");
+    el.textContent = s.charAt(k);
+    d.appendChild(el);
+  }
+})();
+</script>
